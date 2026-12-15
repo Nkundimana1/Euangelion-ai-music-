@@ -1,1 +1,259 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euangelion AI Music</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif;padding:15px}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:30px 15px;background:#10243c;border-radius:18px}
+h1{color:#f5c542}
+h2{color:#f5c542}
+p{color:#cbd5e1;line-height:1.6}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+button{padding:14px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+nav button{background:#203b59;color:white}
+nav button.active{background:#eabf35;color:#071426}
+.panel{background:#10243c;padding:22px;border-radius:15px;margin-bottom:16px}
+label{display:block;margin-top:15px;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin-top:7px;border-radius:8px;border:1px solid #52657d;background:#071426;color:white;font-size:15px}
+textarea{min-height:110px}
+.generate{background:#eabf35;color:#071426;width:100%;margin-top:18px}
+.secondary{background:#294765;color:white;width:100%;margin-top:10px}
+.output{white-space:pre-wrap;background:#071426;padding:15px;border-radius:8px;min-height:80px;overflow-wrap:anywhere}
+.hidden{display:none}
+.notice{background:#3a3016;padding:13px;border-radius:9px;color:#ffedb0;line-height:1.5;margin:15px 0}
+footer{text-align:center;color:#9fb0c4;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<p>EUANGELION GOSPEL MUSIC</p>
+<h1>EUANGELION AI MUSIC</h1>
+<p>Create Gospel Music, Biblical Images and Videos</p>
+</header>
+
+<div class="notice">
+This version creates AI prompts. Actual AI audio, image and video generation will be connected through external AI services.
+</div>
+
+<nav>
+<button class="active" onclick="show('music',this)">🎵 MUSIC</button>
+<button onclick="show('images',this)">🖼️ IMAGES</button>
+<button onclick="show('videos',this)">🎬 VIDEOS</button>
+<button onclick="show('languages',this)">🌍 LANGUAGES</button>
+</nav>
+
+<section id="music" class="panel">
+<h2>🎵 Gospel Music Generator</h2>
+
+<label>Song Title</label>
+<input id="songTitle" placeholder="Enter song title">
+
+<label>Language</label>
+<select id="songLanguage">
+<option>English</option>
+<option>French</option>
+<option>Kinyarwanda</option>
+<option>Kiswahili</option>
+<option>Lingala</option>
+<option>Spanish</option>
+</select>
+
+<label>Music Style</label>
+<select id="songStyle">
+<option>Afro Gospel</option>
+<option>Contemporary Gospel</option>
+<option>Worship</option>
+<option>Traditional Gospel</option>
+<option>Gospel Choir</option>
+<option>Cinematic Gospel</option>
+<option>Gospel Jazz</option>
+<option>Acoustic Gospel</option>
+</select>
+
+<label>Voice</label>
+<select id="songVoice">
+<option>Male Singer</option>
+<option>Female Singer</option>
+<option>African Gospel Choir</option>
+<option>Male and Female Duet</option>
+</select>
+
+<label>Lyrics or Description</label>
+<textarea id="songLyrics" placeholder="Write lyrics or describe your song..."></textarea>
+
+<button class="generate" onclick="musicPrompt()">GENERATE MUSIC PROMPT</button>
+</section>
+
+<section id="images" class="panel hidden">
+<h2>🖼️ Biblical Image Generator</h2>
+
+<label>Describe Your Image</label>
+<textarea id="imageIdea" placeholder="Example: Jesus walking on water, beautiful biblical scenery..."></textarea>
+
+<label>Image Style</label>
+<select id="imageStyle">
+<option>Photorealistic Biblical Scene</option>
+<option>Cinematic Biblical Art</option>
+<option>African Biblical Setting</option>
+<option>Christian Worship Photography</option>
+<option>Biblical Painting</option>
+</select>
+
+<label>Image Format</label>
+<select id="imageFormat">
+<option>16:9 YouTube Landscape</option>
+<option>1:1 Square Cover</option>
+<option>9:16 Vertical</option>
+<option>4:5 Portrait</option>
+</select>
+
+<button class="generate" onclick="imagePrompt()">GENERATE IMAGE PROMPT</button>
+</section>
+
+<section id="videos" class="panel hidden">
+<h2>🎬 Gospel Video Generator</h2>
+
+<label>Video Story or Song</label>
+<textarea id="videoIdea" placeholder="Describe the Gospel video you want..."></textarea>
+
+<label>Video Style</label>
+<select id="videoStyle">
+<option>Cinematic Gospel Music Video</option>
+<option>Biblical Story Film</option>
+<option>African Gospel Choir Performance</option>
+<option>Nature and Worship</option>
+<option>Christian Lyric Video</option>
+</select>
+
+<label>Video Format</label>
+<select id="videoFormat">
+<option>16:9 YouTube</option>
+<option>9:16 TikTok and Shorts</option>
+<option>1:1 Square</option>
+</select>
+
+<button class="generate" onclick="videoPrompt()">GENERATE VIDEO PROMPT</button>
+</section>
+
+<section id="languages" class="panel hidden">
+<h2>🌍 Gospel Language Creator</h2>
+
+<label>Original Language</label>
+<select id="fromLang">
+<option>English</option>
+<option>French</option>
+<option>Kinyarwanda</option>
+<option>Kiswahili</option>
+<option>Lingala</option>
+</select>
+
+<label>Target Language</label>
+<select id="toLang">
+<option>Kinyarwanda</option>
+<option>English</option>
+<option>French</option>
+<option>Kiswahili</option>
+<option>Lingala</option>
+<option>Spanish</option>
+</select>
+
+<label>Lyrics or Message</label>
+<textarea id="languageText" placeholder="Enter Gospel lyrics or message..."></textarea>
+
+<button class="generate" onclick="languagePrompt()">GENERATE LANGUAGE PROMPT</button>
+</section>
+
+<section class="panel">
+<h2>Generated Result</h2>
+<div id="result" class="output">Your generated prompt will appear here.</div>
+
+<button class="secondary" onclick="copyResult()">COPY PROMPT</button>
+<button class="secondary" onclick="downloadResult()">DOWNLOAD PROMPT</button>
+</section>
+
+<footer>
+© 2026 EUANGELION GOSPEL MUSIC
+<br>Faith • Creativity • Inspiration
+</footer>
+
+</div>
+
+<script>
+function show(id,button){
+document.querySelectorAll("section[id]").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+}
+
+function put(text){
+document.getElementById("result").textContent=text;
+document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function musicPrompt(){
+let title=document.getElementById("songTitle").value.trim();
+let lyrics=document.getElementById("songLyrics").value.trim();
+if(!title||!lyrics){alert("Enter song title and lyrics or description.");return;}
+put("Create an original Gospel song titled "+title+
+". Language: "+document.getElementById("songLanguage").value+
+". Style: "+document.getElementById("songStyle").value+
+". Voice: "+document.getElementById("songVoice").value+
+". Lyrics and message: "+lyrics+
+". Make it spiritual, emotional, inspiring and professionally arranged.");
+}
+
+function imagePrompt(){
+let idea=document.getElementById("imageIdea").value.trim();
+if(!idea){alert("Describe your image first.");return;}
+put("Create a beautiful, detailed biblical image: "+idea+
+". Style: "+document.getElementById("imageStyle").value+
+". Format: "+document.getElementById("imageFormat").value+
+". Use realistic details, beautiful lighting, expressive faces and professional composition. No watermark.");
+}
+
+function videoPrompt(){
+let idea=document.getElementById("videoIdea").value.trim();
+if(!idea){alert("Describe your video first.");return;}
+put("Create a Gospel video about: "+idea+
+". Style: "+document.getElementById("videoStyle").value+
+". Format: "+document.getElementById("videoFormat").value+
+". Include a sequence of scenes, camera movements, lighting, transitions and an inspiring spiritual atmosphere.");
+}
+
+function languagePrompt(){
+let idea=document.getElementById("languageText").value.trim();
+if(!idea){alert("Enter lyrics or a message first.");return;}
+put("Translate or adapt this Gospel text from "+
+document.getElementById("fromLang").value+" into "+
+document.getElementById("toLang").value+
+". Preserve the biblical meaning, natural language, emotion and singable rhythm. Text: "+idea);
+}
+
+function copyResult(){
+let text=document.getElementById("result").textContent;
+if(!text||text==="Your generated prompt will appear here."){alert("Generate a prompt first.");return;}
+if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert("Copied successfully!")).catch(()=>alert("Select and copy the text manually."));}
+else{alert("Select and copy the text manually.");}
+}
+
+function downloadResult(){
+let text=document.getElementById("result").textContent;
+if(!text||text==="Your generated prompt will appear here."){alert("Generate a prompt first.");return;}
+let file=new Blob([text],{type:"text/plain"});
+let link=document.createElement("a");
+link.href=URL.createObjectURL(file);
+link.download="euangelion-ai-prompt.txt";
+link.click();
+URL.revokeObjectURL(link.href);
+}
+</script>
+</body>
+</html>
