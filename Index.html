@@ -1,1 +1,141 @@
-gospel music 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EUANGELION AI MUSIC</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#071426;
+  color:white;
+  padding:20px;
+}
+.container{
+  max-width:650px;
+  margin:30px auto;
+  background:#10243c;
+  padding:25px;
+  border-radius:18px;
+}
+h1{text-align:center;color:#f5c542}
+p{text-align:center;color:#cbd5e1}
+label{display:block;margin-top:16px;font-weight:bold}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  margin-top:7px;
+  border:1px solid #52657d;
+  border-radius:8px;
+  background:#071426;
+  color:white;
+}
+textarea{min-height:120px}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  background:#eabf35;
+  color:#071426;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+}
+#result{
+  background:#071426;
+  padding:15px;
+  margin-top:20px;
+  border-radius:8px;
+  white-space:pre-wrap;
+  line-height:1.6;
+}
+footer{text-align:center;margin-top:25px;color:#aab7c8}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>EUANGELION AI MUSIC</h1>
+<p>Creating Gospel Music with Faith and Inspiration</p>
+
+<label>Song Title</label>
+<input id="title" placeholder="Enter song title">
+
+<label>Language</label>
+<select id="language">
+<option>English</option>
+<option>French</option>
+<option>Kinyarwanda</option>
+<option>Kiswahili</option>
+<option>Lingala</option>
+<option>Spanish</option>
+</select>
+
+<label>Music Style</label>
+<select id="style">
+<option>Contemporary Gospel</option>
+<option>Afro Gospel</option>
+<option>Worship</option>
+<option>Traditional Gospel</option>
+<option>Choir Gospel</option>
+<option>Cinematic Gospel</option>
+<option>Gospel Jazz</option>
+<option>Acoustic Gospel</option>
+</select>
+
+<label>Voice</label>
+<select id="voice">
+<option>Male Voice</option>
+<option>Female Voice</option>
+<option>Choir</option>
+<option>Duet</option>
+</select>
+
+<label>Lyrics or Song Description</label>
+<textarea id="lyrics" placeholder="Describe your Gospel song or write lyrics here..."></textarea>
+
+<button onclick="generate()">GENERATE SONG PROMPT</button>
+
+<div id="result">Your music prompt will appear here.</div>
+
+<button onclick="copyPrompt()">COPY PROMPT</button>
+</div>
+
+<footer>© 2026 EUANGELION GOSPEL MUSIC</footer>
+
+<script>
+function generate(){
+ const title=document.getElementById("title").value;
+ const language=document.getElementById("language").value;
+ const style=document.getElementById("style").value;
+ const voice=document.getElementById("voice").value;
+ const lyrics=document.getElementById("lyrics").value;
+
+ if(!title || !lyrics){
+  alert("Please enter the song title and lyrics or description.");
+  return;
+ }
+
+ const prompt=`Create an original Gospel song titled "${title}".
+Language: ${language}.
+Music style: ${style}.
+Voice: ${voice}.
+Lyrics or description: ${lyrics}.
+Make the song spiritual, emotional, inspiring and professionally arranged.`;
+
+ document.getElementById("result").textContent=prompt;
+}
+
+function copyPrompt(){
+ const text=document.getElementById("result").textContent;
+ navigator.clipboard.writeText(text)
+ .then(()=>alert("Prompt copied successfully!"))
+ .catch(()=>alert("Please select and copy the prompt."));
+}
+</script>
+</body>
+</html>
